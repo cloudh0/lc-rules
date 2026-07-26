@@ -1,0 +1,4 @@
+interface:
+  display_name: "LC Rules"
+  short_description: "Safely create workspace rules and agent guidance"
+  default_prompt: "Use $lc-rules to initialize safe workspace rules for this project."

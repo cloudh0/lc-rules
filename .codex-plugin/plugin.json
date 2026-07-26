@@ -1,0 +1,33 @@
+{
+  "name": "lc-rules",
+  "version": "0.1.0",
+  "description": "Create a safe, routed rules tree and agent guidance for a workspace.",
+  "author": {
+    "name": "Leecat",
+    "url": "https://github.com/cloudh0"
+  },
+  "homepage": "https://github.com/cloudh0/lc-rules",
+  "repository": "https://github.com/cloudh0/lc-rules",
+  "license": "MIT",
+  "keywords": [
+    "rules",
+    "workspace",
+    "codex",
+    "agent-guidance"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "LC Rules",
+    "shortDescription": "Create safe, routed workspace rules.",
+    "longDescription": "Inspect a project, preview a non-destructive rules setup, and create routed workspace rules with concise agent guidance.",
+    "developerName": "Leecat",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Initialize safe workspace rules for this project.",
+      "Check whether this project's rules setup is complete."
+    ]
+  }
+}
