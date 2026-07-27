@@ -1,45 +1,117 @@
 # LC Rules
 
-프로젝트에 `rules/` 라우터와 짧은 에이전트 안내를 안전하게 생성하는 Leecat Codex 플러그인입니다.
+English | [한국어](./README.ko.md)
 
-## 설치
+LC Rules creates evidence-based workspace rules that Codex, Claude, and Gemini
+can follow consistently.
 
-Leecat Marketplace를 한 번 등록합니다.
+## Quick start
 
-```bash
-codex plugin marketplace add cloudh0/lc-marketplace
-```
-
-그다음 필요한 플러그인만 설치합니다.
-
-```bash
-codex plugin add lc-rules@leecat
-```
-
-새 Codex 세션에서 다음처럼 요청합니다.
+Open your project with an AI agent that has LC Rules available and ask:
 
 ```text
-$lc-rules 이 프로젝트에 rules를 초기화해줘
+Initialize the lc-rules skill for this project.
 ```
 
-## 안전 원칙
+The agent handles the setup as one guided flow:
 
-- 실제 반영 전 변경 계획을 먼저 보여줍니다.
-- 기존 `rules/` 파일의 내용이 다르면 덮어쓰지 않습니다.
-- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`는 LC Rules 마커 구간만 수정합니다.
-- symlink 대상과 깨진 마커는 거부합니다.
-- 반복 실행해도 안내 문구가 중복되지 않습니다.
+1. Discover the workspace, nested projects, existing conventions, tests, CI, and
+   Git history.
+2. Preview the proposed `rules/` tree without overwriting project-owned rules.
+3. Inspect `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`; add or update only the
+   managed LC Rules block in existing files and create missing files.
+4. Help the team choose a branch strategy and generate the bilingual Git
+   workflow and branching policy.
+5. Apply the approved changes and verify the completed installation.
 
-## 직접 실행
+Existing instructions outside the LC Rules marker block remain unchanged.
 
-플러그인을 설치하지 않고 저장소에서 스크립트를 직접 확인할 수도 있습니다.
+## What gets created
 
-```bash
-python3 skills/lc-rules/scripts/init_rules.py --target /path/to/project
-python3 skills/lc-rules/scripts/init_rules.py --target /path/to/project --apply
-python3 skills/lc-rules/scripts/init_rules.py --target /path/to/project --check
+```text
+rules/
+├── CRITICAL.md
+├── RULES.md
+├── code/
+├── env/
+├── git/
+│   ├── RULES.md
+│   ├── WORKFLOW.md       # after strategy acceptance
+│   ├── WORKFLOW.ko.md    # after strategy acceptance
+│   ├── BRANCHING.md      # after strategy acceptance
+│   └── BRANCHING.ko.md   # after strategy acceptance
+├── qa/
+└── team/
+
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.leecat/lc-rules.json
 ```
 
-## 라이선스
+The exact rule branches are tailored from repository evidence and accepted team
+decisions. For a new project, the agent can research current official framework
+guidance. It can also reuse portable conventions from a reference project. Commit
+the portable `.leecat/lc-rules.json` state file with the generated rules.
+
+## After initialization
+
+### Change the branch strategy
+
+Ask:
+
+```text
+Help me change this repository's branch strategy.
+```
+
+The agent reads the current local policy, inspects hosted protections read-only,
+and offers four routes:
+
+1. Recommend by team profile
+2. Choose a common strategy
+3. Reuse a reference project
+4. Keep and customize the current policy
+
+After asking only for information required by the selected route, it shows the
+recommendation, migration impact, and rule diff. Nothing changes until you
+choose and approve the proposal.
+
+### Create a task branch
+
+Ask:
+
+```text
+Create a branch for A.
+```
+
+The agent:
+
+1. Reads `rules/git/RULES.md` and the routed branching policy.
+2. Checks the working tree and resolves the allowed base branch.
+3. Classifies A as `feat`, `fix`, `docs`, or another policy-approved type.
+4. Derives the issue ID and short slug when available, then builds the
+   policy-compliant name.
+5. Previews the base and branch name before creating and switching to it.
+
+For example, a policy using `<type>/<issue-id>-<short-slug>` may turn
+“APP-123 login recovery” into `feat/APP-123-login-recovery`. If required
+information is missing, the agent asks only for that information. It preserves
+unrelated changes and stops when switching would be unsafe.
+
+Creating a branch does not automatically commit, push, open a pull request,
+merge, or delete the branch. Request those actions separately when needed.
+
+Other useful requests include:
+
+```text
+Use /workspace/reference-project as a reference while initializing lc-rules.
+Create a branch for APP-123 login recovery and follow the repository's Git rules.
+```
+
+LC Rules previews changes before applying them, preserves unrelated work, and
+does not change hosted branch protections or repository settings without
+separate authorization.
+
+## License
 
 [MIT](LICENSE)

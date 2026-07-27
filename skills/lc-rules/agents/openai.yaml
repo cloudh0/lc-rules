@@ -1,4 +1,4 @@
 interface:
   display_name: "LC Rules"
-  short_description: "Safely create workspace rules and agent guidance"
-  default_prompt: "Use $lc-rules to initialize safe workspace rules for this project."
+  short_description: "Create evidence-based workspace and Git rules"
+  default_prompt: "Use $lc-rules to initialize this workspace and connect AGENTS.md, CLAUDE.md, and GEMINI.md to its rules."

@@ -1,7 +1,7 @@
 {
   "name": "lc-rules",
-  "version": "0.1.0",
-  "description": "Create a safe, routed rules tree and agent guidance for a workspace.",
+  "version": "0.2.0",
+  "description": "Create evidence-based routed workspace, project, team, and Git rules.",
   "author": {
     "name": "Leecat",
     "url": "https://github.com/cloudh0"
@@ -18,16 +18,17 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "LC Rules",
-    "shortDescription": "Create safe, routed workspace rules.",
-    "longDescription": "Inspect a project, preview a non-destructive rules setup, and create routed workspace rules with concise agent guidance.",
+    "shortDescription": "Create evidence-based workspace and Git rules",
+    "longDescription": "Inspect one or more projects, preview a non-destructive rules setup, and create routed workspace, team, and Git rules with concise agent guidance.",
     "developerName": "Leecat",
     "category": "Productivity",
     "capabilities": [
       "Write"
     ],
     "defaultPrompt": [
-      "Initialize safe workspace rules for this project.",
-      "Check whether this project's rules setup is complete."
+      "Initialize evidence-based rules for this workspace and its nested projects.",
+      "Recommend a branch strategy for this team.",
+      "Help me change this repository's branch policy safely."
     ]
   }
 }

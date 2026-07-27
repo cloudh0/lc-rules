@@ -20,4 +20,5 @@ Resolve routed paths relative to the directory containing this file.
 | Source changes, refactors, API or UI implementation | `code/RULES.md` |
 | Test planning, test execution, manual or automated QA | `qa/RULES.md` |
 | Environment variables, secrets, deployment or runtime configuration | `env/RULES.md` |
+| Team ownership, reviews, shared contracts, collaboration or releases | `team/RULES.md` |
 | Git staging, commits, tags, releases or pushes | `git/RULES.md` |
